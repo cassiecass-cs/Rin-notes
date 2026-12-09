@@ -1,0 +1,81 @@
+:root{
+    --bg:#B2DBFF;
+    --nfg:#ffc7c7;
+    --titulo:rgba(255,255,255,0.85);
+    --barraSeparacion:whitesmoke;
+    --areaEscritura:white;
+    --colorAreaEscritura:#333;
+    --fuentePrincipal:system-ui,-apple-system,sans-serif;
+    --botonDescargar:#D1E8E2;
+}
+
+body{
+    background-color: var(--bg);
+    margin: 0px;
+    padding: 0px;
+}
+
+.notes-container{
+    width: 100%;
+    background-color: var(--nfg);
+}
+
+.note-header{
+    width: 100%;
+    height: 30px;
+    text-align: left;
+    font-size: 20px;
+    font-weight: bold;
+    color:var(--titulo);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--barraSeparacion);
+    font-family: var(--fuentePrincipal);
+    display: flex;
+    justify-content: space-between;
+}
+
+.note-header > span{
+    margin-left: 20px;
+}
+
+.note-buttons{
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 10px;
+}
+
+.btn-download{
+    font-family: var(--fuentePrincipal);
+    font-size: 18px;
+    border-radius: 8px;
+    color: var(--titulo);
+    background-color: var(--botonDescargar);
+    border: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+.note-body{
+    background-color: var(--areaEscritura);
+    width: 100%;
+    min-height: 300px;
+    color: var(--colorAreaEscritura);
+}
+
+.editable{
+    font-size: 20px;
+    margin-left: 5px;
+    font-family: var(--fuentePrincipal);
+    padding: 15px;
+}
+
+.editable:focus{
+    outline: none;
+}
+
+.editable:empty::before{
+    content: "Escribe aquí..";
+    color: #999;
+}
+
