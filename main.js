@@ -1,21 +1,26 @@
-"use strict";
-const btn_download = document.getElementById("btn-download") || null;
-const editable = document.getElementById("editable") || null;
-btn_download.addEventListener("click", () => {
-    if (btn_download == null && editable == null) {
-        console.log("Bóton o editor no encontrados");
+/**
+ * @file main.ts
+ * @author Cassie Cass
+ * @license GPL-3.0-or-later
+ *
+ * Punto de entrada: obtiene los elementos del DOM y conecta los eventos.
+ */
+import { alternarNegrita } from "./bold.js";
+import { descargarHtml } from "./download.js";
+const btn_b = document.getElementById("btn-b");
+const btn_download = document.getElementById("btn-download");
+const editable = document.getElementById("editable");
+btn_b?.addEventListener("click", () => {
+    if (!btn_b || !editable) {
+        console.log("Botón o editor no encontrados");
         return;
     }
-    const texto = editable.textContent;
-    const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const enlace = document.createElement("a");
-    const date = new Date().toISOString();
-    const fechaSegura = date.replace(/:/g, "-");
-    enlace.href = url;
-    enlace.download = `archivo-${fechaSegura}.txt`;
-    document.body.appendChild(enlace);
-    enlace.click();
-    document.body.removeChild(enlace);
-    URL.revokeObjectURL(url);
+    alternarNegrita(editable);
+});
+btn_download?.addEventListener("click", () => {
+    if (!btn_download || !editable) {
+        console.log("Botón o editor no encontrados");
+        return;
+    }
+    descargarHtml(editable);
 });
