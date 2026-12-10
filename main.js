@@ -6,16 +6,34 @@
  * Punto de entrada: obtiene los elementos del DOM y conecta los eventos.
  */
 import { alternarNegrita } from "./bold.js";
+import { alternarCursiva } from "./italic.js";
 import { descargarHtml } from "./download.js";
+import { inicializarColor } from "./colorText.js";
 const btn_b = document.getElementById("btn-b");
+const btn_i = document.getElementById("btn-i");
+const inp_color = document.getElementById("btn-color");
 const btn_download = document.getElementById("btn-download");
 const editable = document.getElementById("editable");
 btn_b?.addEventListener("click", () => {
     if (!btn_b || !editable) {
-        console.log("Botón o editor no encontrados");
+        console.log("Botón b o editor no encontrados");
         return;
     }
     alternarNegrita(editable);
+});
+btn_i?.addEventListener("click", () => {
+    if (!btn_i || !editable) {
+        console.log("Botón i o editor no encontrados");
+        return;
+    }
+    alternarCursiva(editable);
+});
+inp_color?.addEventListener("input", () => {
+    if (!inp_color || !editable) {
+        console.log("Botón color o editor no encontrados");
+        return;
+    }
+    inicializarColor(editable, inp_color);
 });
 btn_download?.addEventListener("click", () => {
     if (!btn_download || !editable) {
