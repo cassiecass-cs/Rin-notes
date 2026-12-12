@@ -11,14 +11,24 @@
     <div class="notes-container">
 
             <div class="note-header">
+                
 
                 <span>Rin Notes</span>
                 <div class="note-buttons">
-                    <button id="btn-download" class="btn-download">Descargar</button>
+                    
                 </div>
             </div>
 
-            <div class="note-menu">
+            <div class="menu">
+                <div id="m-Archivo" class="Archivo"><span>Archivo</span></div>
+                <div id="m-Texto" class="Texto"><span>Texto</span></div>
+            </div>
+
+            <div id="archivo-menu" class="archivo-menu">
+                <button id="btn-download" class="btn-menu">Descargar</button>
+            </div>
+
+            <div id="note-menu" class="note-menu" style="display: none;">
 
                 <button id="btn-b" class="btn-menu">B</button>
                 <button id="btn-i" class="btn-menu"><i>i</i></button>
@@ -27,6 +37,13 @@
 
             <div class="note-body">
                 <div id="editable" class="editable" contenteditable="true"></div>
+            </div>
+
+            <div class="btn-footer">
+
+                <div class="status-bar"><span>Rin Notes 1.0.2</span></div>
+                <div class="chars"><span id="chars">0 characters</span></div>
+
             </div>
 
     </div>

@@ -1,104 +1,220 @@
-:root{
-    --bg:#B2DBFF;
-    --nfg:#ffc7c7;
-    --titulo:rgba(255,255,255,0.85);
-    --barraSeparacion:whitesmoke;
-    --areaEscritura:white;
-    --colorAreaEscritura:#333;
-    --fuentePrincipal:system-ui,-apple-system,sans-serif;
-    --botonDescargar:#D1E8E2;
+:root {
+    --bg: #cbeaff;                  /* Celeste  suave */
+    --nfg: #ffd6e5;                 /* Rosa pastel adorable */
+    --titulo: #4d283a;              /* Cacao/ciruela profundo para leer claro */
+    --barraSeparacion: #f4a8c4;     /* Borde rosa chicle suave */
+    --areaEscritura: #fffdfd;       /* Blanco crema muy limpio */
+    --colorAreaEscritura: #3a2d35;   /* Marrón ciruela suave al escribir */
+    --fuentePrincipal: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --botonDescargar: #a8f0d8;      /* Menta pastel brillante */
+    --textoBoton: #17463b;          /* Verde bosque suave */
+    --lilaSuave: #e6d4ff;           /* Toque lila pastel para barras */
 }
 
-body{
-    background-color: var(--bg);
-    margin: 0px;
-    padding: 0px;
+* {
+    box-sizing: border-box;
 }
 
-.notes-container{
+html,
+body {
+    margin: 0;
+    padding: 0;
     width: 100%;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 12% 10%, #ffe6f0 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, #e7d8ff 0%, transparent 40%),
+        var(--bg);
+    font-family: var(--fuentePrincipal);
+}
+
+.notes-container {
+    width: 100%;
+    min-height: 100vh;
     background-color: var(--nfg);
+    display: flex;
+    flex-direction: column;
 }
 
-.note-header{
+.note-header {
     width: 100%;
-    height: 30px;
+    min-height: 54px;
     text-align: left;
     font-size: 20px;
-    font-weight: bold;
-    color:var(--titulo);
-    padding-top: 10px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--barraSeparacion);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--titulo);
+    padding: 12px 20px;
+    border-bottom: 2px dashed var(--barraSeparacion);
+    background: linear-gradient(90deg, #ffd6e5 0%, #ffe8f1 100%);
     font-family: var(--fuentePrincipal);
     display: flex;
+    align-items: center;
     justify-content: space-between;
 }
 
-.note-header > span{
-    margin-left: 20px;
+.note-header > span {
+    margin-left: 6px;
 }
 
-.note-buttons{
+.note-buttons {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
-    padding-right: 10px;
+    gap: 8px;
+    padding-right: 4px;
 }
 
-.btn-download{
+.btn-download {
     font-family: var(--fuentePrincipal);
-    font-size: 18px;
-    border-radius: 8px;
-    color: var(--titulo);
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--textoBoton);
     background-color: var(--botonDescargar);
-    border: none;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(92, 184, 155, 0.25);
     text-align: center;
-    font-weight: bold;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
 }
 
-.note-menu{
-    background-color: lightgray;
+.btn-download:hover {
+    transform: translateY(-1px) scale(1.02);
+    filter: brightness(1.03);
+}
+
+.menu {
+    background-color: var(--lilaSuave);
     width: 100%;
-    height: 30px;
+    min-height: 44px;
+    padding: 6px 20px;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    color: var(--titulo);
+    font-weight: 700;
+    font-size: 15px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.menu > div {
+    margin: 0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.menu > div:hover {
+    background-color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.archivo-menu{
+    background-color: #fff0f6;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: center;
     align-items: center;
+    border-bottom: 1.5px solid var(--barraSeparacion);
 }
-.btn-menu{
+
+.note-menu {
+    background-color: #fff0f6;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1.5px solid var(--barraSeparacion);
+}
+
+.btn-menu {
     background-color: var(--botonDescargar);
-    color: white;
-    font-weight: bold;
-    border: none;
-    font-size: 18px;
-    border-radius: 5px;
-    margin-left: 5px;
+    color: var(--textoBoton);
+    font-weight: 700;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(92, 184, 155, 0.2);
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.lb-color{
-    color: white !important;
-    font-weight: bold !important;
+.btn-menu:hover {
+    background-color: #93ead0;
+    transform: translateY(-1px);
 }
 
-.note-body{
+.lb-color {
+    color: var(--titulo) !important;
+    font-weight: 700 !important;
+}
+
+.note-body {
     background-color: var(--areaEscritura);
     width: 100%;
-    min-height: 300px;
+    flex: 1;
+    min-height: 320px;
     color: var(--colorAreaEscritura);
+    display: flex;
+    flex-direction: column;
 }
 
-.editable{
-    font-size: 20px;
-    margin-left: 5px;
+.editable {
+    flex: 1;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-left: 0;
     font-family: var(--fuentePrincipal);
-    padding: 15px;
+    padding: 20px 24px;
 }
 
-.editable:focus{
+.editable:focus {
     outline: none;
 }
 
-.editable:empty::before{
-    content: "Escribe aquí..";
-    color: #999;
+.editable:empty::before {
+    content: "Escribe aquí tu nota... ✨";
+    color: #b58ca3;
+    font-style: italic;
 }
 
+.btn-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #ffe6f0 0%, #e7d8ff 100%);
+    font-family: var(--fuentePrincipal);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--titulo);
+    width: 100%;
+    min-height: 42px;
+    padding: 6px 20px;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+
+.status-bar {
+    margin: 0;
+}
+
+.chars {
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.75);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
